@@ -13,6 +13,7 @@ To install `xspn`, there are two options:
 ```
 git clone https://github.com/esa-tu-darmstadt/spn-compiler.git
 cd spn-compiler/xspn
+pip install wheel setuptools
 pip install .
 ```
 
@@ -51,7 +52,7 @@ modern CMake (>= version 3.14)).
 
 `spnc` and its dependencies require a number of libraries & tools to build. On Ubuntu 20.04, these can be installed with:
 
-`apt install -y git gcc clang cmake ninja-build zlib1g zlib1g-dev python3 lld doxygen graphviz autoconf automake libtool`
+`apt install -y git gcc clang cmake ninja-build zlib1g zlib1g-dev python3 lld doxygen graphviz autoconf automake libtool python3-venv python3-pip python3-dev pkg-config libelf-dev libelf1`
 
 The following procedure has been tested on Ubuntu 20.04. 
 `$BASE_DIR` is used as a placeholder for a directory of your choice, replace it in the 
@@ -158,7 +159,7 @@ cd spn-compiler
 git checkout develop
 mkdir build
 cd build
-cmake -DCMAKE_PREFIX_PATH="$BASE_DIR/llvm/llvm-bin/lib/cmake/llvm;$BASE_DIR/llvm/llvm-bin/lib/cmake/mlir;$BASE_DIR/pybind11/install/share/cmake/pybind11;$BASE_DIR/spdlog/install/lib/cmake/spdlog;$BASE_DIR/test/capnproto/install"\
+cmake -DCMAKE_PREFIX_PATH="$BASE_DIR/llvm/llvm-bin/lib/cmake/llvm;$BASE_DIR/llvm/llvm-bin/lib/cmake/mlir;$BASE_DIR/pybind11/install/share/cmake/pybind11;$BASE_DIR/spdlog/install/lib/cmake/spdlog;$BASE_DIR/capnproto/install"\
     -DLLVM_ENABLE_LLD=ON -DLLVM_ENABLE_ASSERTIONS=ON\
     -DSPNC_BUILD_DOC=OFF\
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF\
@@ -284,7 +285,7 @@ cd spn-compiler
 git checkout develop
 mkdir build
 cd build
-cmake -DCMAKE_PREFIX_PATH="$BASE_DIR/llvm/llvm-bin/lib/cmake/llvm;$BASE_DIR/llvm/llvm-bin/lib/cmake/mlir;$BASE_DIR/pybind11/install/share/cmake/pybind11;$BASE_DIR/spdlog/install/lib/cmake/spdlog;$BASE_DIR/test/capnproto/install"\
+cmake -DCMAKE_PREFIX_PATH="$BASE_DIR/llvm/llvm-bin/lib/cmake/llvm;$BASE_DIR/llvm/llvm-bin/lib/cmake/mlir;$BASE_DIR/pybind11/install/share/cmake/pybind11;$BASE_DIR/spdlog/install/lib/cmake/spdlog;$BASE_DIR/capnproto/install"\
     -DLLVM_ENABLE_LLD=ON -DLLVM_ENABLE_ASSERTIONS=ON\
     -DSPNC_BUILD_DOC=ON\
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=ON\
