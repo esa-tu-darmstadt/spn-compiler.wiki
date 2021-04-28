@@ -33,7 +33,7 @@ To improve code quality, the project per default uses `-Wall` to increase the wa
 The project build system integrates `clang-tidy` and defines a number of checks that are performed. Before submitting a pull request, make sure that your code does not trigger any (avoidable) `clang-tidy` warnings. 
 
 There are two ways of running `clang-tidy` in the project, both require `clang-tidy` to be installed (e.g., `sudo apt install clang-tidy` on Ubuntu):
-* Enable `-DSPNC_ENABLE_CLANG_TIDY=ON` and `-DCMAKE_EXPORT_COMPILE_COMMANDS` during CMake configure. This will automatically run `clang-tidy` on the source files as part of the build step. The downside of this is that compile time increases.
-* Therefore, you can alternatively use the auto-generated wrapper script. During CMake configuration, the build system will create an executable script called `wrap-clang-tidy.sh` in your build folder. Simply invoke this script to run `clang-tidy` with the right checks enabled as a standalone command (parallelized via `run-clang-tidy`).
+* Enable `-DSPNC_ENABLE_CLANG_TIDY=ON` and `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` during CMake configure. This will automatically run `clang-tidy` on the source files as part of the build step. The downside of this is that compile time increases.
+* Therefore, you can alternatively only enable `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` use the auto-generated wrapper script. During CMake configuration, the build system will create an executable script called `wrap-clang-tidy.sh` in your build folder. Simply invoke this script to run `clang-tidy` with the right checks enabled as a standalone command (parallelized via `run-clang-tidy`).
 
 `clang-tidy` is also executed as part of the CI process for each PR (and updates of each PR). CI will automatically attach a comment to the PR with `clang-tidy` warnings, if any occur. To avoid an excessive number of comments in the PR, you should run `clang-tidy` locally before submitting. 
