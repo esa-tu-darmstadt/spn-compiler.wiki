@@ -30,3 +30,4 @@ SPNC defines and uses a number of CMake options, which might be relevant for dev
 | `SPNC_ENABLE_CLANG_TIDY`          | Set to `ON` to run `clang-tidy` as part of *every* build. |
 | `SPNC_RUN_CLANG_TIDY_LOCATION`    | Use this option to specify the location of the `clang-tidy` wrapper script (`run-clang-tidy(.py)`) if it is not automatically found by CMake.|
 | `CMAKE_EXPORT_COMPILE_COMMANDS`   | Set to `ON` to either use `clang-tidy` as part of the build process or to generate the wrapper script.|
+| `SPNC_SLP_DEBUG`                  | Set to `ON` to enable additional debug output for the SLP vectorizer. Defaults to `OFF`|
